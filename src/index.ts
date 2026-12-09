@@ -1,7 +1,10 @@
+import {lazy} from 'react'
 import {definePlugin} from 'sanity'
 import {TrashIcon} from '@sanity/icons'
-import {TrashTool} from './TrashTool'
 import {trashDelete} from './TrashDeleteAction'
+
+// The tool imports Studio internals that must only load lazily, not at Studio startup.
+const TrashTool = lazy(() => import('./TrashTool').then((m) => ({default: m.TrashTool})))
 
 /**
  * Configuration for {@link trashTool}.
